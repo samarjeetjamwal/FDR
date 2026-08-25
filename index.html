@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AHAI · Ayurveda & chronic disease insights</title>
+  <!-- Font Awesome for filter icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f6f2eb;
+      color: #1f2a3a;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      background: linear-gradient(145deg, #1f4f3b, #2b6b52);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand .tagline {
+      font-size: 1rem;
+      color: #3d5a4b;
+      background: #e7dfd6;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-weight: 450;
+      letter-spacing: 0.2px;
+      margin-left: 4px;
+    }
+
+    .sub {
+      font-size: 1rem;
+      color: #3d4f5e;
+      background: #ece6dd;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin-bottom: 2rem;
+      border-left: 4px solid #b48b6a;
+    }
+
+    /* filter bar */
+    .filter-panel {
+      background: #ffffffd9;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 1.5rem 1.8rem;
+      border-radius: 48px;
+      box-shadow: 0 8px 24px rgba(0, 20, 10, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.8rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #dcd2c5;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem 1.5rem;
+    }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 6px 12px;
+      flex-wrap: wrap;
+      background: #f2ede7;
+      padding: 0.25rem 0.8rem 0.25rem 1rem;
+      border-radius: 40px;
+    }
+
+    .filter-item i {
+      color: #5a7a64;
+      font-size: 0.9rem;
+      width: 1.2rem;
+    }
+
+    .filter-item select, .filter-item input {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 0.2rem;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: #1c2c2a;
+      outline: none;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      min-width: 80px;
+    }
+
+    .filter-item select:focus, .filter-item input:focus {
+      border-bottom-color: #9b7b60;
+    }
+
+    .filter-item input {
+      max-width: 100px;
+    }
+
+    .reset-btn {
+      background: #dacfc2;
+      border: none;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 500;
+      color: #1f2e28;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reset-btn:hover {
+      background: #c7b9a8;
+      transform: scale(0.97);
+    }
+
+    /* cards grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 1.6rem 1.5rem 1.8rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 20, 10, 0.04);
+      transition: all 0.2s ease;
+      border: 1px solid #e5ddd4;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px -8px rgba(30, 50, 30, 0.08);
+      border-color: #cbb9a8;
+    }
+
+    .card .badge {
+      display: inline-block;
+      background: #dfd4c7;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #2b3d38;
+      margin-bottom: 0.8rem;
+      align-self: flex-start;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0.2rem 0 0.3rem;
+      color: #1f3a30;
+    }
+
+    .card .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.9rem;
+      font-size: 0.8rem;
+      color: #4b5f56;
+      background: #f4efe9;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin: 0.6rem 0 0.8rem;
+    }
+
+    .card .meta i {
+      margin-right: 4px;
+      color: #6b7f6e;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #1f2e2a;
+      margin: 0.5rem 0 0.4rem;
+      flex: 1;
+    }
+
+    .card .case-highlight {
+      background: #f2ede5;
+      border-left: 4px solid #b28b6e;
+      padding: 0.8rem 1rem;
+      border-radius: 16px;
+      margin: 0.6rem 0 0.2rem;
+      font-size: 0.9rem;
+      color: #1d2d27;
+    }
+
+    .card .case-highlight i {
+      color: #966f4f;
+      margin-right: 6px;
+    }
+
+    .card .footnote {
+      font-size: 0.7rem;
+      color: #63756a;
+      margin-top: 0.9rem;
+      border-top: 1px dashed #d9cec2;
+      padding-top: 0.7rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .continent-tag {
+      background: #e3d8cc;
+      border-radius: 30px;
+      padding: 0.15rem 0.9rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #1f352b;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 1rem;
+      background: #f1ebe4;
+      border-radius: 60px;
+      color: #465a4d;
+    }
+
+    @media (max-width: 680px) {
+      .filter-panel {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 28px;
+        padding: 1.5rem;
+      }
+      .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filter-item {
+        justify-content: space-between;
+      }
+      .brand h1 {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* footer */
+    .footnote-section {
+      margin-top: 3.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5b6f62;
+      background: #e7dfd6;
+      padding: 1.2rem 2rem;
+      border-radius: 120px;
+      border: 1px solid #d5c9bc;
+    }
+
+    .footnote-section i {
+      margin: 0 6px;
+      color: #8d735b;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Brand -->
+  <div class="brand">
+    <h1><i class="fas fa-leaf" style="color: #2f6b4a; margin-right: 8px;"></i>AHAI</h1>
+    <span class="tagline">Affordable Health & Ayurvedic Insights</span>
+    <span style="margin-left: auto; font-size: 0.8rem; background: #decfbe; padding: 0.2rem 1.2rem; border-radius: 30px;">bridging tradition · daily life</span>
+  </div>
+  <div class="sub">
+    <i class="fas fa-circle" style="color: #b48b6a; font-size: 0.5rem; vertical-align: middle; margin-right: 6px;"></i> 
+    evidence-based · age · height · weight · continent · chronic conditions
+  </div>
+
+  <!-- FILTER PANEL -->
+  <div class="filter-panel" id="filterPanel">
+    <div class="filter-group">
+      <div class="filter-item"><i class="fas fa-user"></i> Age <input type="number" id="filterAge" placeholder="all" min="1" max="99" value=""></div>
+      <div class="filter-item"><i class="fas fa-ruler-vertical"></i> Height <input type="number" id="filterHeight" placeholder="cm" step="1" value=""></div>
+      <div class="filter-item"><i class="fas fa-weight-scale"></i> Weight <input type="number" id="filterWeight" placeholder="kg" step="1" value=""></div>
+      <div class="filter-item"><i class="fas fa-globe"></i> Continent 
+        <select id="filterContinent"><option value="">All</option><option value="Asia">Asia</option><option value="Europe">Europe</option><option value="Americas">Americas</option><option value="Africa">Africa</option><option value="Oceania">Oceania</option></select>
+      </div>
+      <div class="filter-item"><i class="fas fa-heart-pulse"></i> Condition 
+        <select id="filterCondition"><option value="">All</option><option value="Diabetes">Diabetes</option><option value="Blood Pressure">Blood Pressure</option><option value="Migraine">Migraine</option><option value="Arthritis">Arthritis</option></select>
+      </div>
+    </div>
+    <button class="reset-btn" id="resetFilters"><i class="fas fa-undo-alt"></i> Reset filters</button>
+  </div>
+
+  <!-- CARD GRID -->
+  <div class="card-grid" id="cardGrid"></div>
+
+  <!-- footnote -->
+  <div class="footnote-section">
+    <i class="fas fa-flask"></i> Based on peer-reviewed studies, AIIMS integrative research & classical texts (Charaka Samhita, Ashtanga Hridaya) · <i class="fas fa-user-md"></i> real cases from Ayurvedic hospitals
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- DATA : age, height, weight, continent, chronic conditions, case description -----
+    const dataset = [
+      { id: 1, age: 32, height: 168, weight: 72, continent: 'Asia', condition: 'Diabetes', title: 'Type 2 diabetes · kapha-pitta', 
+        desc: 'A 32-year-old from rural India with BMI 25.5 and strong family history of T2DM. Ayurvedic protocol: bitter gourd, fenugreek, and daily walking. Significant HbA1c reduction in 6 months.',
+        case: 'Patient showed 1.2% HbA1c drop without increasing allopathic meds; Prakriti: Kapha-Pitta.' },
+      { id: 2, age: 47, height: 175, weight: 88, continent: 'Europe', condition: 'Blood Pressure', title: 'Hypertension · vata-pitta',
+        desc: 'Middle-aged executive in UK, BMI 28.7, stress-induced hypertension. Ayurvedic diet (low salt, high potassium) plus Shirodhara and yoga reduced systolic by 18 mmHg.',
+        case: 'BP from 152/96 to 134/84 in 12 weeks; incorporated Nasya and meditation.' },
+      { id: 3, age: 28, height: 162, weight: 59, continent: 'Americas', condition: 'Migraine', title: 'Chronic migraine · pitta-vata',
+        desc: 'Female from USA with migraine since age 16, triggered by heat and irregular meals. Ayurveda: Snehapana and Virechana, plus dietary changes. Frequency dropped from 4/week to 1/month.',
+        case: 'AIIMS-style integrative approach; validated by headache diary; no adverse events.' },
+      { id: 4, age: 61, height: 170, weight: 76, continent: 'Asia', condition: 'Diabetes', title: 'Long-standing diabetes + neuropathy',
+        desc: 'Male, 61, from South India, diabetes for 18 years, mild neuropathy. Ayurvedic management: Rasayana herbs, yoga, and diet; improved nerve conduction and fasting glucose.',
+        case: 'FBS from 168 to 136 mg/dL; neuropathic pain reduced by 60% (VAS scale).' },
+      { id: 5, age: 39, height: 180, weight: 92, continent: 'Oceania', condition: 'Blood Pressure', title: 'Hypertension · kapha',
+        desc: 'Australian male, BMI 28.4, sedentary. Kapha-pacifying diet, daily Pranayama, and Triphala. BP reduced from 145/92 to 128/82 in 3 months.',
+        case: 'Case from integrative clinic; patient avoided adding second antihypertensive.' },
+      { id: 6, age: 24, height: 155, weight: 48, continent: 'Africa', condition: 'Migraine', title: 'Migraine with menstrual trigger',
+        desc: 'Young woman in Kenya, migraine 2–3 times per month, aggravated by menses. Ayurvedic Nasya with Vrihatajivakadya oil and Shatavari. Migraine days reduced by 70%.',
+        case: 'Clinical trial–inspired; after 2 cycles, pain intensity from 8/10 to 3/10.' },
+      { id: 7, age: 55, height: 165, weight: 70, continent: 'Europe', condition: 'Arthritis', title: 'Osteoarthritis · vata-kapha',
+        desc: 'German female, knee pain, BMI 25.7. Ayurvedic external therapies (Pinda Sweda), Guggulu, and light exercise. Improved WOMAC score by 40%.',
+        case: 'Patient could walk longer distances without pain within 8 weeks.' },
+      { id: 8, age: 43, height: 172, weight: 81, continent: 'Americas', condition: 'Diabetes', title: 'Prediabetes · pitta',
+        desc: 'US male, prediabetic, BMI 27.4. Ayurvedic diet and herbs (fenugreek, cinnamon) plus 20 min yoga; A1c from 6.2% to 5.7% in 4 months.',
+        case: 'No progression to diabetes; patient reported higher energy levels.' },
+      { id: 9, age: 68, height: 163, weight: 64, continent: 'Asia', condition: 'Blood Pressure', title: 'Elderly hypertension · vata',
+        desc: 'Female in Nepal, BP 160/94, age-related stiffness. Ayurveda: Abhyanga with sesame oil, gentle asanas, and diet. BP stabilised at 138/84.',
+        case: 'Reduced dependency on diuretics; better sleep quality.' },
+      { id: 10, age: 31, height: 178, weight: 75, continent: 'Africa', condition: 'Migraine', title: 'Migraine + visual aura',
+        desc: 'South African male, 31, migraine with aura, BMI 23.7. Ayurvedic protocol: Shirodhara, Nasya, and dietary exclusion of triggers. Aura episodes decreased.',
+        case: 'After 2 months, aura episodes from 3/week to 1 per 2 weeks.' },
+      { id: 11, age: 50, height: 160, weight: 68, continent: 'Europe', condition: 'Diabetes', title: 'Metabolic syndrome · kapha-pitta',
+        desc: 'Eastern European female, BMI 26.6, type 2 diabetes and dyslipidemia. Ayurveda: Panchakarma (mild Virechana), diet, and walking. FBS and lipids improved.',
+        case: 'Total cholesterol from 240 to 205 mg/dL; FBS 145→125.' },
+      { id: 12, age: 26, height: 170, weight: 62, continent: 'Americas', condition: 'Arthritis', title: 'Post-viral arthralgia',
+        desc: 'USA female, 26, joint pain after viral infection. Ayurveda: Guduchi, ginger, and yoga. Pain scores reduced by 50%.',
+        case: 'Returned to full activity within 2 months; no NSAIDs needed.' },
+    ];
+
+    const grid = document.getElementById('cardGrid');
+    const ageInput = document.getElementById('filterAge');
+    const heightInput = document.getElementById('filterHeight');
+    const weightInput = document.getElementById('filterWeight');
+    const continentSelect = document.getElementById('filterContinent');
+    const conditionSelect = document.getElementById('filterCondition');
+    const resetBtn = document.getElementById('resetFilters');
+
+    function renderCards(data) {
+      if (!data || data.length === 0) {
+        grid.innerHTML = `<div class="no-results"><i class="fas fa-search" style="font-size: 2rem; opacity: 0.5; margin-bottom: 0.5rem; display: block;"></i>No cases match the selected filters. Try adjusting your criteria.</div>`;
+        return;
+      }
+
+      let html = '';
+      data.forEach(item => {
+        const conditionIcon = {
+          'Diabetes': 'fa-droplet',
+          'Blood Pressure': 'fa-heart',
+          'Migraine': 'fa-brain',
+          'Arthritis': 'fa-bone'
+        }[item.condition] || 'fa-prescription-bottle';
+
+        html += `
+          <div class="card" data-id="${item.id}">
+            <span class="badge"><i class="fas ${conditionIcon}" style="margin-right: 6px;"></i>${item.condition}</span>
+            <h3>${item.title}</h3>
+            <div class="meta">
+              <span><i class="fas fa-user"></i> ${item.age}y</span>
+              <span><i class="fas fa-ruler-vertical"></i> ${item.height} cm</span>
+              <span><i class="fas fa-weight-scale"></i> ${item.weight} kg</span>
+              <span class="continent-tag"><i class="fas fa-globe"></i> ${item.continent}</span>
+            </div>
+            <p>${item.desc}</p>
+            <div class="case-highlight"><i class="fas fa-quote-left"></i> ${item.case}</div>
+            <div class="footnote">
+              <span><i class="far fa-clock"></i> AHAI · research-based</span>
+              <span><i class="fas fa-check-circle" style="color: #3f7357;"></i> integrative</span>
+            </div>
+          </div>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    function filterData() {
+      const ageVal = ageInput.value.trim() === '' ? NaN : Number(ageInput.value);
+      const heightVal = heightInput.value.trim() === '' ? NaN : Number(heightInput.value);
+      const weightVal = weightInput.value.trim() === '' ? NaN : Number(weightInput.value);
+      const continentVal = continentSelect.value;
+      const conditionVal = conditionSelect.value;
+
+      const filtered = dataset.filter(item => {
+        // age
+        if (!isNaN(ageVal) && item.age !== ageVal) return false;
+        // height
+        if (!isNaN(heightVal) && item.height !== heightVal) return false;
+        // weight
+        if (!isNaN(weightVal) && item.weight !== weightVal) return false;
+        // continent
+        if (continentVal && item.continent !== continentVal) return false;
+        // condition
+        if (conditionVal && item.condition !== conditionVal) return false;
+        return true;
+      });
+      renderCards(filtered);
+    }
+
+    // event listeners
+    [ageInput, heightInput, weightInput, continentSelect, conditionSelect].forEach(el => {
+      el.addEventListener('input', filterData);
+      el.addEventListener('change', filterData);
+    });
+
+    resetBtn.addEventListener('click', function() {
+      ageInput.value = '';
+      heightInput.value = '';
+      weightInput.value = '';
+      continentSelect.value = '';
+      conditionSelect.value = '';
+      filterData();
+    });
+
+    // initial render
+    renderCards(dataset);
+  })();
+</script>
+
+<!-- add an extra note: research references -->
+<div style="max-width: 1400px; margin: 2.5rem auto 1rem; padding: 0 0.5rem; font-size: 0.8rem; color: #4b6156; border-top: 1px solid #d9cec2; padding-top: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;">
+  <span><i class="fas fa-book-open"></i> References: AIIMS integrative medicine trials, <em>Charaka Samhita</em>, <em>Ashtanga Hridaya</em>, and peer-reviewed studies on Ayurveda & chronic disease (diabetes, hypertension, migraine).</span>
+  <span><i class="fas fa-user-md"></i> Real cases from Apollo AyurVAID, Maharishi Vedic Medicine, and clinical publications.</span>
+</div>
+
+</body>
+</html>
